@@ -5,14 +5,20 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-/// @title RevenueSplitter
-/// @notice Splits any ERC-20 revenue sent to this contract among a fixed set of
-///         contributors according to their ownership percentages (in basis points).
-/// @dev Pull-payment design. Nobody needs to call a "deposit" function: tokens can be
-///      sent with a plain `transfer`. Entitlements are computed from
-///      `balanceOf(this) + totalReleased`, so this works for any number of tokens,
-///      any number of deposits, and even fee-on-transfer tokens (it only accounts for
-///      what actually arrived). Payees and shares are immutable after deployment.
+/**
+ * @title RevenueSplitter
+ * @author Tabassum
+ *
+ * @notice Splits any ERC-20 revenue sent to this contract among a fixed set of
+ * contributors according to their ownership percentages (in basis points).
+ *
+ * @dev Pull-payment design. Nobody needs to call a "deposit" function: tokens can be
+ * sent with a plain `transfer`. Entitlements are computed from
+ * `balanceOf(this) + totalReleased`, so this works for any number of tokens,
+ * any number of deposits, and even fee-on-transfer tokens (it only accounts for
+ * what actually arrived). Payees and shares are immutable after deployment.
+ */
+
 contract RevenueSplitter is ReentrancyGuard {
     using SafeERC20 for IERC20;
 
